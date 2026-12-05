@@ -1,0 +1,94 @@
+[
+ {
+  "run_id": "d495300850244d4d975b7d56947c245f",
+  "name": "nvda-v2",
+  "start": 1796455520341,
+  "params": {
+   "family": "logreg_C0.001",
+   "inner_first": "706",
+   "first_date": "2013-03-11",
+   "random_state": "0",
+   "n_features": "17",
+   "holdout": "60",
+   "trained_through": "2018-02-07",
+   "n_train": "1238"
+  },
+  "metrics": {
+   "holdout_accuracy": 0.5666666666666667,
+   "baseline_log_loss": 0.6929309301921139,
+   "select_hgb_d2": 0.2515688894424758,
+   "baseline_up_rate": 0.5666666666666667,
+   "baseline_accuracy": 0.5666666666666667,
+   "baseline_roc_auc": 0.40271493212669685,
+   "holdout_up_rate": 0.5666666666666667,
+   "holdout_balanced_accuracy": 0.5,
+   "holdout_n": 60.0,
+   "baseline_mean_prob": 0.5863888888888888,
+   "baseline_balanced_accuracy": 0.5,
+   "holdout_mean_prob": 0.5414521362921237,
+   "holdout_brier": 0.24230960962413614,
+   "select_logreg_C0.01": 0.24844904748082375,
+   "select_logreg_C0.1": 0.25019531106224985,
+   "baseline_brier": 0.2497546296296297,
+   "baseline_n": 60.0,
+   "holdout_roc_auc": 0.6436651583710408,
+   "holdout_log_loss": 0.6776584943751284,
+   "select_logreg_C0.001": 0.2467770881940314
+  },
+  "tags": {
+   "data_version": "dvc-md5:42b763422347afac23e5491c4f9b03a7",
+   "deployed": "true",
+   "model_version": "nvda-v2",
+   "gate_passed": "True",
+   "model_sha256": "c3f7b9959f3df5d50f0b80e13dc59307ebe494c01d5d55f9bc7e799206a645ab",
+   "data_sha256": "6037638e0fd9636d2809a520d7210c8c74c55f47d76f0d87f249b85ff44acbd8",
+   "trigger": "manual"
+  }
+ },
+ {
+  "run_id": "47ca5f9225ba4a04974969d33e207e3e",
+  "name": "nvda-v1",
+  "start": 1796455488914,
+  "params": {
+   "family": "logreg_C0.001",
+   "inner_first": "556",
+   "first_date": "2013-03-11",
+   "random_state": "0",
+   "n_features": "17",
+   "holdout": "60",
+   "trained_through": "2017-02-09",
+   "n_train": "988"
+  },
+  "metrics": {
+   "holdout_accuracy": 0.6,
+   "baseline_log_loss": 0.7057428544132288,
+   "select_hgb_d2": 0.2528674697680974,
+   "baseline_up_rate": 0.6,
+   "baseline_accuracy": 0.45,
+   "baseline_roc_auc": 0.33391203703703703,
+   "holdout_up_rate": 0.6,
+   "holdout_balanced_accuracy": 0.5,
+   "holdout_n": 60.0,
+   "baseline_mean_prob": 0.5322222222222222,
+   "baseline_balanced_accuracy": 0.40277777777777773,
+   "holdout_mean_prob": 0.5615868737630155,
+   "holdout_brier": 0.24268667404636857,
+   "select_logreg_C0.01": 0.25473938139861735,
+   "select_logreg_C0.1": 0.2610232824616594,
+   "baseline_brier": 0.2562037037037037,
+   "baseline_n": 60.0,
+   "holdout_roc_auc": 0.45601851851851855,
+   "holdout_log_loss": 0.6785818854983141,
+   "select_logreg_C0.001": 0.24944259008250305
+  },
+  "tags": {
+   "data_version": "dvc-md5:08e71526e36b29eb59ae7a9720831579",
+   "deployed": "true",
+   "model_version": "nvda-v1",
+   "gate_passed": "True",
+   "model_sha256": "1fd1ff78cb3a62ed90c4c1f2cd99883d979ea347d661e41dead605f23351acf6",
+   "data_sha256": "bbf736dfa8dec824377f0366e96a1d3d1cee32fb2c1cb210f06bf3dd6e1be5e5",
+   "trigger": "bootstrap"
+  }
+ }
+]

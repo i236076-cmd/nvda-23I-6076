@@ -99,3 +99,9 @@ Reference = last 250 sessions of the serving model's training data; window = las
   bootstrap ran. Fixed ordering; covered by `test_waiting_then_prediction_contract`.
 - GHCR rejects uppercase repository names (`nvda-23I-6076`) → CI lowercases the image name.
 - (add further issues found during the lab here)
+
+## Debugging log (environment)
+- Host port conflicts: Prometheus is published on 9091 and Grafana on 3001 (container ports unchanged).
+- Mock service: `healthcheck: disable: true`, because the inherited app healthcheck targets :8000.
+- GitPython warning in the container: GIT_PYTHON_REFRESH=quiet. Pytest cache permission warning: `-p no:cacheprovider`.
+- Final gate decision (data-v2): PASS -> nvda-v2 promoted (MLflow run d495300850244d4d975b7d56947c245f).
