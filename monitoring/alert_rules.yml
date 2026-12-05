@@ -1,0 +1,36 @@
+groups:
+  - name: nvda
+    rules:
+      - alert: NvdaDriftDetected
+        expr: nvda_drift_detected == 1
+        for: 0s
+        labels: {severity: warning}
+        annotations:
+          summary: "NVDA drift/bias detected"
+          description: "Latest drift check detected drift; automatic retraining has been requested."
+      - alert: NvdaDataValidationFailures
+        expr: increase(nvda_data_validation_failures_total[10m]) > 0
+        for: 0s
+        labels: {severity: warning}
+        annotations:
+          summary: "NVDA data-quality failures"
+          description: "{{ $value }} invalid rows/snapshots in the last 10 minutes (abstained or excluded, never imputed)."
+      - alert: NvdaSubmissionFailures
+        expr: increase(nvda_submission_failures_total[10m]) > 3
+        for: 0s
+        labels: {severity: critical}
+        annotations:
+          summary: "NVDA prediction submissions failing"
+          description: "{{ $value }} failed POST /v1/predictions attempts in 10 minutes."
+      - alert: NvdaCandidateRejected
+        expr: increase(nvda_model_retrains_total{outcome=~"rejected|failed"}[30m]) > 0
+        for: 0s
+        labels: {severity: info}
+        annotations:
+          summary: "NVDA retrain candidate rejected/failed; incumbent still serving"
+      - alert: NvdaAppDown
+        expr: up{job="nvda-app"} == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "NVDA app is not being scraped"
