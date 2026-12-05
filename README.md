@@ -71,3 +71,9 @@ See `DECISIONS.md` for rationale and `PLAN.md` for plan evolution.
 - Name: Sardar Muneeb Ur Rehman, Roll 23I-6076, Section A
 - Repo: https://github.com/i236076-cmd/nvda-23I-6076
 - Hosted page: https://muneeb6076-nvda-23i-6076.static.hf.space
+
+## Limitations (commercial)
+- Predictions are probabilities with real uncertainty: holdout Brier 0.242 is only slightly better than the 0.250 base rate. This is **not investment advice and there is no guarantee of returns**.
+- Uses daily bars only (no news or fundamentals); data availability depends on the replay API, and bad snapshots cause abstention, never imputation.
+- Market regimes drift: drift checks trigger retraining, but a new regime can degrade accuracy before enough labels mature.
+- `evidence/*.jsonl` at the top level currently holds the **mock replay rehearsal**; the graded live replay evidence is exported after the replay session.
