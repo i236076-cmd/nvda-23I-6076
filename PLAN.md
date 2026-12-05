@@ -34,3 +34,8 @@ app, mlflow, prometheus, alertmanager (Slack), grafana, mock (dev only)
 ## Evolution log
 - 11:10 v1 plan committed.
 - 11:36 steps 2-7 committed; tests delegated to CI while local pip installs
+- 11:38 CI run #1 green (24 tests, image build, GHCR publish). Slow lab network: tests delegated to CI,
+  app image pulled from GHCR instead of local build.
+- 11:50 Stack up offline on data snapshot v1 (rows through 2017-02-09); bootstrap model nvda-v1 trained; make test 24 passed in container.
+- 11:55 Plan change: MLflow UI container (~1 GB) skipped on slow network; runs still logged to file store and exported to evidence/mlflow_runs.json.
+- 11:57 Mock replay rehearsal started (12 events, malformed bar, regime shift, 503 retry) to produce drift/retrain/Slack evidence.
