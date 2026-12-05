@@ -1,0 +1,77 @@
+# HELP nvda_predictions_total Accepted prediction records by status
+# TYPE nvda_predictions_total counter
+nvda_predictions_total{status="PREDICTED"} 10.0
+nvda_predictions_total{status="ABSTAINED"} 2.0
+# HELP nvda_data_validation_failures_total Invalid rows/snapshots seen
+# TYPE nvda_data_validation_failures_total counter
+nvda_data_validation_failures_total 2.0
+# HELP nvda_drift_detected 1 if the latest drift check detected drift
+# TYPE nvda_drift_detected gauge
+nvda_drift_detected 1.0
+# HELP nvda_model_retrains_total Retraining outcomes
+# TYPE nvda_model_retrains_total counter
+nvda_model_retrains_total{outcome="promoted"} 3.0
+nvda_model_retrains_total{outcome="rejected"} 0.0
+nvda_model_retrains_total{outcome="failed"} 0.0
+# HELP nvda_prediction_latency_seconds Event processing duration excluding polling
+# TYPE nvda_prediction_latency_seconds histogram
+nvda_prediction_latency_seconds_bucket{le="0.05"} 0
+nvda_prediction_latency_seconds_bucket{le="0.1"} 0
+nvda_prediction_latency_seconds_bucket{le="0.25"} 12
+nvda_prediction_latency_seconds_bucket{le="0.5"} 12
+nvda_prediction_latency_seconds_bucket{le="1"} 12
+nvda_prediction_latency_seconds_bucket{le="2"} 12
+nvda_prediction_latency_seconds_bucket{le="5"} 12
+nvda_prediction_latency_seconds_bucket{le="10"} 12
+nvda_prediction_latency_seconds_bucket{le="30"} 12
+nvda_prediction_latency_seconds_bucket{le="60"} 12
+nvda_prediction_latency_seconds_bucket{le="90"} 12
+nvda_prediction_latency_seconds_bucket{le="+Inf"} 12
+nvda_prediction_latency_seconds_sum 1.729651224997724
+nvda_prediction_latency_seconds_count 12
+# HELP nvda_submission_failures_total Failed prediction POST attempts
+# TYPE nvda_submission_failures_total counter
+nvda_submission_failures_total 12.0
+# HELP nvda_drift_statistic Drift component statistic
+# TYPE nvda_drift_statistic gauge
+nvda_drift_statistic{component="returns_ks"} 0.148
+nvda_drift_statistic{component="log_volume_ks"} 0.4853
+nvda_drift_statistic{component="vol_ratio"} 1.8158
+# HELP nvda_drift_threshold Drift component threshold
+# TYPE nvda_drift_threshold gauge
+nvda_drift_threshold{component="returns_ks"} 0.3146
+nvda_drift_threshold{component="log_volume_ks"} 0.3146
+nvda_drift_threshold{component="vol_ratio"} 2.0
+# HELP nvda_retrain_blocked_total Retrain requests blocked for insufficient data
+# TYPE nvda_retrain_blocked_total counter
+nvda_retrain_blocked_total 4.0
+# HELP nvda_model_info Serving model (value 1)
+# TYPE nvda_model_info gauge
+nvda_model_info{family="logreg_C0.001",version="nvda-v4"} 1.0
+# HELP nvda_model_trained_through_timestamp Unix time of serving model training cutoff
+# TYPE nvda_model_trained_through_timestamp gauge
+nvda_model_trained_through_timestamp 1487894400.0
+# HELP nvda_last_probability_up Last predicted probability_up
+# TYPE nvda_last_probability_up gauge
+nvda_last_probability_up 0.567938
+# HELP nvda_rolling_brier Rolling Brier score on matured predictions
+# TYPE nvda_rolling_brier gauge
+nvda_rolling_brier 0.28695324139640005
+# HELP nvda_matured_predictions Number of matured (labelled) predictions
+# TYPE nvda_matured_predictions gauge
+nvda_matured_predictions 10.0
+# HELP nvda_rolling_accuracy Rolling accuracy on matured predictions
+# TYPE nvda_rolling_accuracy gauge
+nvda_rolling_accuracy 0.4
+# HELP nvda_evidence_outbox_pending Central evidence records not yet delivered
+# TYPE nvda_evidence_outbox_pending gauge
+nvda_evidence_outbox_pending 0.0
+# HELP nvda_evidence_delivery_failures_total Failed evidence POST attempts
+# TYPE nvda_evidence_delivery_failures_total counter
+nvda_evidence_delivery_failures_total 0.0
+# HELP nvda_agent_running 1 while the agent loop is alive
+# TYPE nvda_agent_running gauge
+nvda_agent_running 0.0
+# HELP nvda_last_event_processed_timestamp Unix time last event was processed
+# TYPE nvda_last_event_processed_timestamp gauge
+nvda_last_event_processed_timestamp 1796455137.0253465
