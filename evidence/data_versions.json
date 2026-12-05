@@ -7,5 +7,14 @@
     "last_date": "2017-02-09",
     "git_tag": "data-v1",
     "retrieve": "git checkout data-v1 && dvc pull"
+  },
+  "data-v2": {
+    "path": "data/nvda.csv",
+    "dvc_md5": "42b763422347afac23e5491c4f9b03a7",
+    "file_sha256": "7d6111d0d9ec78b6b310038e1a65dd78ac76769dde5d3c96e46cdef531e17d48",
+    "rows": 1259,
+    "last_date": "2018-02-07",
+    "git_tag": "data-v2",
+    "retrieve": "git checkout data-v2 && dvc pull"
   }
 }
