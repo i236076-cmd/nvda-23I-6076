@@ -7,7 +7,7 @@ models automatically. Simulated research service — not investment advice, no t
 ## Quick start
 ```bash
 cp .env.example .env          # set ROLL_NO, SLACK_WEBHOOK_URL (private)
-docker compose up --build -d  # app :8000, MLflow :5000, Prometheus :9091, Alertmanager :9093, Grafana :3000
+docker compose up --build -d  # app :8000, MLflow :5000, Prometheus :9091, Alertmanager :9093, Grafana :3001
 make test                     # pytest inside the running app container
 make train                    # train -> quality gate -> promote/reject (MLflow run)
 curl localhost:8000/health ; curl localhost:8000/ready ; curl localhost:8000/agent/status
