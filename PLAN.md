@@ -33,3 +33,4 @@ app, mlflow, prometheus, alertmanager (Slack), grafana, mock (dev only)
 
 ## Evolution log
 - 11:10 v1 plan committed.
+- 11:36 steps 2-7 committed; tests delegated to CI while local pip installs
