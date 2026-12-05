@@ -24,6 +24,7 @@ from .evidence import JsonlLog, Outbox, SubmissionStore, atomic_write_json, utcn
 from .features import build_features, labelled
 from .lifecycle import dvc_revision, run_training
 from .model import predict_proba
+from .notify import Notifier
 from .registry import Registry
 
 CENTRAL_ACTIONS = {"VALIDATE", "DRIFT_CHECK", "RETRAIN_REQUESTED", "TRAIN", "QUALITY_CHECK",
@@ -76,6 +77,7 @@ class Agent:
         self._retrain_thread: threading.Thread | None = None
         self._current_mtime = None
         self.ready = False
+        self.notifier = Notifier.from_env(self.state_dir)  # optional, OFF by default
 
     # ------------------------------------------------------------------ tracing
     def log(self, action, outcome, details=None, model_version="__serving__", event_id=None,
@@ -270,6 +272,7 @@ class Agent:
         M.LATENCY.observe(time.perf_counter() - t0)
         M.LAST_EVENT_TS.set(time.time())
         self.submit(payload, sess)
+        self.notifier.publish(payload)  # additive; async, never raises, no-op when disabled
         self.maybe_retrain(eid, as_of)
 
     def decide(self, sess: dict, bars, data_sha: str | None) -> dict:

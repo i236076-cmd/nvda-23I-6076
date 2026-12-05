@@ -77,3 +77,6 @@ See `DECISIONS.md` for rationale and `PLAN.md` for plan evolution.
 - Uses daily bars only (no news or fundamentals); data availability depends on the replay API, and bad snapshots cause abstention, never imputation.
 - Market regimes drift: drift checks trigger retraining, but a new regime can degrade accuracy before enough labels mature.
 - `evidence/*.jsonl` at the top level currently holds the **mock replay rehearsal**; the graded live replay evidence is exported after the replay session.
+
+## Optional: "Get notified" customer webhooks (challenge.md)
+Off by default (`NOTIFY_ENABLED=false`). When enabled, `GET /notify` shows a **Get notified** popup. Customers register an https webhook and receive each new prediction as JSON. Delivery is async, deduplicated and SSRF-guarded, and it never affects graded submissions. See `challenge.md`.
