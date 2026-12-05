@@ -1,0 +1,13 @@
+{
+  "roll_no": "23I-6076",
+  "repo_url": "https://github.com/i236076-cmd/nvda-23I-6076",
+  "plan_path": "PLAN.md",
+  "challenge_path": "challenge.md",
+  "compose_path": "compose.yaml",
+  "test_command": "make test",
+  "train_command": "make train",
+  "evidence_path": "evidence/",
+  "prompt_log_path": "prompts.jsonl",
+  "model_manifest_path": "evidence/model_manifest.json",
+  "ci_workflow_path": ".github/workflows/ci.yml"
+}
