@@ -59,3 +59,15 @@ Daily direction is close to random; the model's edge over the base rate is small
 Probabilities are estimates, not guarantees. Drift detection needs ≥15 recent sessions and
 performance checks ≥10 matured labels. No external data, no intraday data, no returns guarantee.
 See `DECISIONS.md` for rationale and `PLAN.md` for plan evolution.
+
+## Hosted page (public, available 7+ days)
+**https://muneeb6076-nvda-23i-6076.static.hf.space**
+
+- Static evidence page: headline results, DVC versions, MLflow runs and the quality-gate decision, the mock replay summary, and screenshots of Grafana, Prometheus alerts and Slack.
+- **"Try the model" box:** upload or paste daily OHLCV CSV (or click *Use sample NVDA data*) to get P(next close > last close) from the promoted model **nvda-v2** (logreg C=0.001). The model runs in the browser and matches the Python service exactly (56.75% UP on the full NVDA sample).
+- The full backend (Flask API + agent, Prometheus, Alertmanager, Grafana) is deployed with Docker Compose (`docker compose up -d`) using the CI-built image `ghcr.io/i236076-cmd/nvda-23i-6076:latest`. Free hosts require a card or a paid plan for containers, so the public link is the static page. No tokens or Slack secrets are on the hosted page.
+
+## Submission
+- Name: Sardar Muneeb Ur Rehman, Roll 23I-6076, Section A
+- Repo: https://github.com/i236076-cmd/nvda-23I-6076
+- Hosted page: https://muneeb6076-nvda-23i-6076.static.hf.space
