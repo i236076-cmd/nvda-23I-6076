@@ -1,0 +1,11 @@
+{
+  "data-v1": {
+    "path": "data/nvda.csv",
+    "dvc_md5": "08e71526e36b29eb59ae7a9720831579",
+    "file_sha256": "179ad05412fe50c1504887eb727fbe2b7efacc13dafc0e6c5cce051a3de6efd6",
+    "rows": 1009,
+    "last_date": "2017-02-09",
+    "git_tag": "data-v1",
+    "retrieve": "git checkout data-v1 && dvc pull"
+  }
+}
