@@ -1,0 +1,84 @@
+name: nvda
+services:
+  app:
+    build: .
+    image: nvda-app:local
+    env_file: .env
+    environment:
+      MODEL_DIR: ${MODEL_DIR:-/evidence/models}
+      MLFLOW_TRACKING_URI: ${MLFLOW_TRACKING_URI:-file:/evidence/mlruns}
+    ports: ["8000:8000"]
+    volumes:
+      - evidence:/evidence
+      - ./data:/data:ro
+    restart: unless-stopped
+    networks: [nvda]
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.17.2
+    command: mlflow ui --backend-store-uri file:/evidence/mlruns --host 0.0.0.0 --port 5000
+    ports: ["5000:5000"]
+    volumes:
+      - evidence:/evidence
+    restart: unless-stopped
+    networks: [nvda]
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus"]
+    ports: ["9090:9090"]
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./monitoring/alert_rules.yml:/etc/prometheus/alert_rules.yml:ro
+      - prometheus-data:/prometheus
+    restart: unless-stopped
+    networks: [nvda]
+
+  alertmanager:
+    image: prom/alertmanager:v0.27.0
+    # the webhook is injected from .env at start-up into a tmp file; it is never written to git
+    entrypoint: ["/bin/sh", "-c", "printf '%s' \"$$SLACK_WEBHOOK_URL\" > /tmp/slack_url && exec /bin/alertmanager --config.file=/etc/alertmanager/alertmanager.yml --storage.path=/alertmanager"]
+    environment:
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+    ports: ["9093:9093"]
+    volumes:
+      - ./monitoring/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
+      - alertmanager-data:/alertmanager
+    restart: unless-stopped
+    networks: [nvda]
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports: ["3000:3000"]
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - grafana-data:/var/lib/grafana
+    restart: unless-stopped
+    networks: [nvda]
+
+  mock:   # DEVELOPMENT ONLY: student-built mock of the instructor API
+    profiles: ["mock"]
+    build: .
+    image: nvda-app:local
+    command: ["python", "-m", "nvda.mock_server"]
+    environment:
+      MOCK_DATASET: /data/nvda.csv
+      MOCK_EVENTS: ${MOCK_EVENTS:-10}
+      MOCK_OPEN_SECONDS: ${MOCK_OPEN_SECONDS:-25}
+    ports: ["9000:9000"]
+    volumes:
+      - ./data:/data:ro
+    networks: [nvda]
+
+volumes:
+  evidence:
+  prometheus-data:
+  alertmanager-data:
+  grafana-data:
+
+networks:
+  nvda:
